@@ -35,6 +35,10 @@ models:
     base_url: https://example.com/v1
     api_key: YOUR_KEY1
 ```
+
+`name`和`model`可以配置`*`通配符，只能出现一次，且只能出现在最后，例如`name: gpt-*`可以匹配gpt-开头的所有模型，但是优先级低于其他准备的模型名`gpt-5.5`。
+相对应的`model`中也可以用`*`，例如`name: gpt-*`配合`model: gpt-*`，两个*代表相同的字符串，等于将模型透传了。也可以直接将`name: '*'`配置兜底所有没有配置的模型都走到这个供应商里面。
+
 ## special
 model中还有一些高级配置：
 ```yaml
